@@ -11,6 +11,7 @@ export interface Database {
           company_name: string | null
           avatar_url: string | null
           phone: string | null
+          role: 'cliente' | 'admin'
           created_at: string
           updated_at: string
         }

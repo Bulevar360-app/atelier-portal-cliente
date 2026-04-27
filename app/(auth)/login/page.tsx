@@ -41,7 +41,15 @@ export default function LoginPage() {
         return
       }
 
-      router.push('/dashboard')
+      // Look up role from profiles to redirect to the right entry point
+      const { data: { user } } = await supabase.auth.getUser()
+      const { data: profile } = await supabase
+        .from('profiles')
+        .select('role')
+        .eq('id', user!.id)
+        .single()
+
+      router.push(profile?.role === 'admin' ? '/admin' : '/dashboard')
       router.refresh()
     } catch {
       setError('Error de conexión. Comprueba tu red.')
