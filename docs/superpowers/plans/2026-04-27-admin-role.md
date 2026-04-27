@@ -1938,7 +1938,7 @@ Get the cliente's anon JWT (sign in as cliente-demo via curl/PowerShell), then a
 
 ```powershell
 $body = '{"email":"cliente-demo@bulevar360.eu","password":"YOUR_PASSWORD"}'
-$apikey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh2aGFwYnRwaXd1a2lsZGJxbWxiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzcyOTg2NjIsImV4cCI6MjA5Mjg3NDY2Mn0.i_qn0Flhiv4-lrfdEyj1oZ63U5N2c-rO1zpAEO1gezQ"
+$apikey = $env:NEXT_PUBLIC_SUPABASE_ANON_KEY  # léelo de tu .env.local — no lo pegues en el doc
 $auth = Invoke-RestMethod -Uri "https://hvhapbtpiwukildbqmlb.supabase.co/auth/v1/token?grant_type=password" -Method POST -Headers @{ apikey = $apikey; "Content-Type" = "application/json" } -Body $body
 $token = $auth.access_token
 # Try to read all profiles (should only return cliente-demo's own row)
