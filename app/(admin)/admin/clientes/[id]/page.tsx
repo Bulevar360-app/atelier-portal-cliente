@@ -68,27 +68,27 @@ export default async function AdminClienteDetailPage({ params }: Props) {
       <div className="px-8 py-8 space-y-8">
         <Link
           href="/admin/clientes"
-          className="inline-flex items-center gap-2 text-sm text-white/40 hover:text-white transition-colors"
+          className="inline-flex items-center gap-2 text-sm text-zinc-500 hover:text-zinc-900 transition-colors"
         >
           <ArrowLeft size={14} />
           Volver a clientes
         </Link>
 
-        <div className="bg-dark-200 border border-dark-400 rounded-xl p-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="bg-white border border-zinc-200 rounded-xl p-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div className="flex items-center gap-3">
             <Mail size={14} className="text-gold/60 shrink-0" />
-            <span className="text-sm text-white/70 truncate">{cliente.email}</span>
+            <span className="text-sm text-zinc-700 truncate">{cliente.email}</span>
           </div>
           {cliente.phone && (
             <div className="flex items-center gap-3">
               <Phone size={14} className="text-gold/60 shrink-0" />
-              <span className="text-sm text-white/70">{cliente.phone}</span>
+              <span className="text-sm text-zinc-700">{cliente.phone}</span>
             </div>
           )}
           {cliente.company_name && (
             <div className="flex items-center gap-3">
               <Building2 size={14} className="text-gold/60 shrink-0" />
-              <span className="text-sm text-white/70 truncate">{cliente.company_name}</span>
+              <span className="text-sm text-zinc-700 truncate">{cliente.company_name}</span>
             </div>
           )}
         </div>
@@ -127,14 +127,14 @@ export default async function AdminClienteDetailPage({ params }: Props) {
               <Link
                 key={sec.href}
                 href={sec.href}
-                className="bg-dark-200 border border-dark-400 rounded-xl px-5 py-4 flex items-center gap-3 hover:bg-dark-300 transition-colors group"
+                className="bg-white border border-zinc-200 rounded-xl px-5 py-4 flex items-center gap-3 hover:bg-zinc-100 transition-colors group"
               >
                 <Icon size={18} className="text-gold/60" />
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm text-white">{sec.label}</p>
-                  <p className="text-xs text-white/40">{sec.count} elemento{sec.count !== 1 ? 's' : ''}</p>
+                  <p className="text-sm text-zinc-900">{sec.label}</p>
+                  <p className="text-xs text-zinc-500">{sec.count} elemento{sec.count !== 1 ? 's' : ''}</p>
                 </div>
-                <ArrowRight size={14} className="text-white/30 group-hover:text-gold/60 transition-colors" />
+                <ArrowRight size={14} className="text-zinc-400 group-hover:text-gold/60 transition-colors" />
               </Link>
             )
           })}

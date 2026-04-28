@@ -43,13 +43,13 @@ export default async function AdminClienteInformesPage({ params }: Props) {
       <div className="px-8 py-8 space-y-6">
         <Link
           href={`/admin/clientes/${id}`}
-          className="inline-flex items-center gap-2 text-sm text-white/40 hover:text-white transition-colors"
+          className="inline-flex items-center gap-2 text-sm text-zinc-500 hover:text-zinc-900 transition-colors"
         >
           <ArrowLeft size={14} />
           Volver al cliente
         </Link>
 
-        <div className="bg-dark-200 border border-dark-400 rounded-xl overflow-hidden">
+        <div className="bg-white border border-zinc-200 rounded-xl overflow-hidden">
           {!informes || informes.length === 0 ? (
             <EmptyState
               icon={<BarChart3 size={22} />}
@@ -61,10 +61,10 @@ export default async function AdminClienteInformesPage({ params }: Props) {
               {informes.map((i) => (
                 <div key={i.id} className="flex items-center justify-between px-6 py-5">
                   <div>
-                    <p className="text-sm font-medium text-white capitalize">
+                    <p className="text-sm font-medium text-zinc-900 capitalize">
                       {formatMonthYear(i.mes, i.anio)}
                     </p>
-                    <div className="flex items-center gap-4 mt-1 text-xs text-white/40">
+                    <div className="flex items-center gap-4 mt-1 text-xs text-zinc-500">
                       <span>{i.visitas.toLocaleString('es-ES')} visitas</span>
                       <span>{i.sesiones.toLocaleString('es-ES')} sesiones</span>
                       <span>{i.conversiones} conversiones</span>

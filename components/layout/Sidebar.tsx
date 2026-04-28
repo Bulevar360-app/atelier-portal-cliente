@@ -60,16 +60,16 @@ export function Sidebar({ userName, companyName }: SidebarProps) {
   }
 
   return (
-    <aside className="w-64 h-screen bg-dark-100 border-r border-dark-400 flex flex-col sticky top-0 shrink-0">
+    <aside className="w-64 h-screen bg-zinc-50 border-r border-zinc-200 flex flex-col sticky top-0 shrink-0">
       {/* Logo */}
-      <div className="px-6 py-7 border-b border-dark-400">
+      <div className="px-6 py-7 border-b border-zinc-200">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-dark-300 border border-gold/30 flex items-center justify-center shadow-gold">
+          <div className="w-9 h-9 rounded-xl bg-zinc-100 border border-gold/30 flex items-center justify-center shadow-gold">
             <span className="font-serif text-gold font-bold text-lg leading-none">A</span>
           </div>
           <div>
-            <p className="font-serif text-sm font-bold text-white leading-tight">Atelier Digital</p>
-            <p className="text-[10px] text-white/30 uppercase tracking-widest">Portal cliente</p>
+            <p className="font-serif text-sm font-bold text-zinc-900 leading-tight">Atelier Digital</p>
+            <p className="text-[10px] text-zinc-400 uppercase tracking-widest">Portal cliente</p>
           </div>
         </div>
       </div>
@@ -100,9 +100,9 @@ export function Sidebar({ userName, companyName }: SidebarProps) {
       </nav>
 
       {/* Usuario + logout */}
-      <div className="px-3 pb-5 border-t border-dark-400 pt-4 space-y-2">
+      <div className="px-3 pb-5 border-t border-zinc-200 pt-4 space-y-2">
         {/* Info usuario */}
-        <div className="px-3 py-3 rounded-lg bg-dark-300 border border-dark-500">
+        <div className="px-3 py-3 rounded-lg bg-zinc-100 border border-zinc-200">
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 rounded-full bg-gold-subtle border border-gold/20 flex items-center justify-center shrink-0">
               <span className="text-gold text-xs font-semibold uppercase">
@@ -110,11 +110,11 @@ export function Sidebar({ userName, companyName }: SidebarProps) {
               </span>
             </div>
             <div className="min-w-0">
-              <p className="text-xs font-medium text-white truncate">
+              <p className="text-xs font-medium text-zinc-900 truncate">
                 {userName || 'Cliente'}
               </p>
               {companyName && (
-                <p className="text-[10px] text-white/30 truncate">{companyName}</p>
+                <p className="text-[10px] text-zinc-400 truncate">{companyName}</p>
               )}
             </div>
           </div>
@@ -123,7 +123,7 @@ export function Sidebar({ userName, companyName }: SidebarProps) {
         {/* Logout */}
         <button
           onClick={handleSignOut}
-          className="sidebar-link w-full text-left hover:text-red-400"
+          className="sidebar-link w-full text-left hover:text-red-600"
         >
           <LogOut size={16} />
           <span>Cerrar sesión</span>

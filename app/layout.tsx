@@ -1,16 +1,25 @@
 import type { Metadata } from 'next'
-import { Inter, Playfair_Display } from 'next/font/google'
+import { Orbitron, Sora, Roboto } from 'next/font/google'
 import './globals.css'
 
-const inter = Inter({
+const roboto = Roboto({
+  weight: ['300', '400', '500', '700'],
   subsets: ['latin'],
-  variable: '--font-inter',
+  variable: '--font-roboto',
   display: 'swap',
 })
 
-const playfair = Playfair_Display({
+const orbitron = Orbitron({
+  weight: ['500', '600', '700', '800'],
   subsets: ['latin'],
-  variable: '--font-playfair',
+  variable: '--font-orbitron',
+  display: 'swap',
+})
+
+const sora = Sora({
+  weight: ['400', '500', '600'],
+  subsets: ['latin'],
+  variable: '--font-sora',
   display: 'swap',
 })
 
@@ -29,8 +38,8 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="es" className={`${inter.variable} ${playfair.variable}`}>
-      <body className="bg-dark text-white antialiased">
+    <html lang="es" className={`${roboto.variable} ${orbitron.variable} ${sora.variable}`}>
+      <body className="bg-dark text-zinc-900 antialiased" suppressHydrationWarning>
         {children}
       </body>
     </html>

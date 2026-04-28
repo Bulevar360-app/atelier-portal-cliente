@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0",
+  "brand_name": "Atelier Digital",
+  "website_url": "https://atelierdigital.es",
+  "extracted_at": "2026-04-27T18:50:00Z",
+  "tagline": "Mantenimiento WordPress Profesional en España | Soporte 24/7",
+  "voice": {
+    "formal_casual": 6,
+    "rational_emotional": 3,
+    "playful_serious": 4,
+    "bold_subtle": 7,
+    "traditional_innovative": 7,
+    "expert_accessible": 5,
+    "descriptors": ["professional", "technical", "energetic"],
+    "confidence": "medium"
+  },
+  "colors": {
+    "primary": "#28A745",
+    "secondary": ["#61CE70", "#FFBC7D"],
+    "background": "#101010",
+    "text": "#101010",
+    "_notes": "Extracted from Elementor global kit (--e-global-color-primary/secondary/accent). Primary green is Bootstrap success green. Deep black is used for both secondary surfaces and primary text on light. Peach/mint are minor accents."
+  },
+  "typography": {
+    "heading_font": "Orbitron",
+    "body_font": "Roboto",
+    "display_font": "Sora",
+    "pairing_descriptor": "Orbitron (geometric futuristic display) for headlines, Sora (modern geometric sans) for sub-headings, Roboto for body. Tech/SaaS aesthetic, not luxury serif."
+  },
+  "imagery": {
+    "style": "professional photography mixed with flat illustrations",
+    "subjects": ["tech professionals", "WordPress UI", "speed/performance metrics"],
+    "composition": "clean, dark-on-light contrast, minimal negative space",
+    "forbidden": ["luxury/atelier-couture imagery", "gold-leaf textures", "pastel color schemes"]
+  },
+  "aesthetic": {
+    "mood_keywords": ["technical", "fast", "trustworthy"],
+    "texture": "minimal",
+    "negative_space": "moderate"
+  },
+  "brand_values": [
+    "professional reliability (24/7, <30min response)",
+    "technical expertise (CRO, WordPress)",
+    "transparent pricing (€/mes sin compromiso)"
+  ],
+  "target_audience": {
+    "age_range": "30-55",
+    "profession": "Pequeños y medianos negocios con web WordPress en producción",
+    "pain_points": [
+      "tiempo perdido en mantenimiento técnico",
+      "miedo a hackeos / pérdida de datos",
+      "agencias lentas que tardan días en responder"
+    ],
+    "aspirations": [
+      "tranquilidad operativa de la web",
+      "soporte rápido y profesional",
+      "métricas de rendimiento claras"
+    ]
+  },
+  "key_signals_from_homepage": [
+    "Hero: 'Mantenimiento WordPress Profesional en España | Soporte 24/7'",
+    "Sub: 'Análisis CRO y soporte técnico profesional. Respuesta en <30min y optimización garantizada.'",
+    "CTAs en MAYÚSCULAS: 'RECIBIR ANÁLISIS CRO GRATIS', 'SOLICITAR AHORA', 'EMPEZAR AHORA'",
+    "Pricing visible: Plan Core 200€/mes, Plan Pro 450€/mes",
+    "Theme: Hello Elementor (WordPress)",
+    "Nav incluye 'ACCESO DE CLIENTES' que apunta a este portal"
+  ]
+}

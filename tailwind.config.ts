@@ -9,37 +9,41 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        // Token name kept as `gold` for backwards compat — values are Atelier Digital brand green.
         gold: {
-          DEFAULT: '#c9a84c',
-          light: '#e0c96a',
-          dark: '#a07830',
-          muted: '#8a6f3a',
-          subtle: 'rgba(201,168,76,0.1)',
+          DEFAULT: '#28A745',
+          light: '#61CE70',
+          dark: '#1e8035',
+          muted: '#3a8a4a',
+          subtle: 'rgba(40,167,69,0.1)',
         },
+        // Light theme — `dark` token name kept for backwards compat with existing classes.
+        // Values are now a light gray scale (was a dark scale before the rebrand).
         dark: {
-          DEFAULT: '#080808',
-          100: '#0f0f0f',
-          200: '#141414',
-          300: '#1a1a1a',
-          400: '#222222',
-          500: '#2d2d2d',
-          600: '#3a3a3a',
+          DEFAULT: '#ffffff',
+          100: '#fafafa',
+          200: '#ffffff',
+          300: '#f4f4f5',
+          400: '#e4e4e7',
+          500: '#d4d4d8',
+          600: '#a1a1aa',
         },
       },
       fontFamily: {
-        serif: ['var(--font-playfair)', 'Georgia', 'serif'],
-        sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
+        serif: ['var(--font-orbitron)', 'system-ui', 'sans-serif'],
+        sans: ['var(--font-roboto)', 'system-ui', 'sans-serif'],
+        display: ['var(--font-sora)', 'system-ui', 'sans-serif'],
       },
       backgroundImage: {
-        'gold-gradient': 'linear-gradient(135deg, #c9a84c 0%, #e0c96a 50%, #c9a84c 100%)',
-        'gold-gradient-v': 'linear-gradient(180deg, #e0c96a 0%, #c9a84c 100%)',
-        'dark-gradient': 'linear-gradient(180deg, #0f0f0f 0%, #080808 100%)',
-        'card-gradient': 'linear-gradient(145deg, #141414 0%, #0f0f0f 100%)',
+        'gold-gradient': 'linear-gradient(135deg, #28A745 0%, #34c456 100%)',
+        'gold-gradient-v': 'linear-gradient(180deg, #34c456 0%, #28A745 100%)',
+        'dark-gradient': 'linear-gradient(180deg, #ffffff 0%, #fafafa 100%)',
+        'card-gradient': 'linear-gradient(145deg, #ffffff 0%, #fafafa 100%)',
       },
       boxShadow: {
-        gold: '0 0 20px rgba(201,168,76,0.15)',
-        'gold-lg': '0 0 40px rgba(201,168,76,0.2)',
-        'card': '0 4px 24px rgba(0,0,0,0.4)',
+        gold: '0 2px 12px rgba(40,167,69,0.12)',
+        'gold-lg': '0 4px 24px rgba(40,167,69,0.18)',
+        'card': '0 4px 24px rgba(0,0,0,0.06)',
       },
       animation: {
         'fade-in': 'fadeIn 0.4s ease-out',

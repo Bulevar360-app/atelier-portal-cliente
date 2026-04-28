@@ -18,23 +18,23 @@ type BadgeVariant =
 
 const variantStyles: Record<BadgeVariant, string> = {
   // Facturas
-  pagada:      'bg-emerald-950/60 text-emerald-400 border-emerald-800/50',
-  pendiente:   'bg-amber-950/60 text-amber-400 border-amber-800/50',
-  vencida:     'bg-red-950/60 text-red-400 border-red-800/50',
+  pagada:      'bg-emerald-50 text-emerald-700 border-emerald-200',
+  pendiente:   'bg-amber-50 text-amber-700 border-amber-200',
+  vencida:     'bg-red-50 text-red-700 border-red-200',
   // Tickets estado
-  abierto:     'bg-blue-950/60 text-blue-400 border-blue-800/50',
-  en_progreso: 'bg-purple-950/60 text-purple-400 border-purple-800/50',
-  resuelto:    'bg-emerald-950/60 text-emerald-400 border-emerald-800/50',
-  cerrado:     'bg-dark-500/60 text-white/40 border-dark-600',
+  abierto:     'bg-blue-50 text-blue-700 border-blue-200',
+  en_progreso: 'bg-purple-50 text-purple-700 border-purple-200',
+  resuelto:    'bg-emerald-50 text-emerald-700 border-emerald-200',
+  cerrado:     'bg-zinc-100 text-zinc-600 border-zinc-200',
   // Planes
-  activo:      'bg-emerald-950/60 text-emerald-400 border-emerald-800/50',
-  suspendido:  'bg-amber-950/60 text-amber-400 border-amber-800/50',
-  cancelado:   'bg-red-950/60 text-red-400 border-red-800/50',
+  activo:      'bg-emerald-50 text-emerald-700 border-emerald-200',
+  suspendido:  'bg-amber-50 text-amber-700 border-amber-200',
+  cancelado:   'bg-red-50 text-red-700 border-red-200',
   // Prioridad
-  baja:        'bg-slate-900/60 text-slate-400 border-slate-700/50',
-  media:       'bg-blue-950/60 text-blue-400 border-blue-800/50',
-  alta:        'bg-amber-950/60 text-amber-400 border-amber-800/50',
-  urgente:     'bg-red-950/60 text-red-400 border-red-800/50',
+  baja:        'bg-slate-100 text-slate-700 border-slate-200',
+  media:       'bg-blue-50 text-blue-700 border-blue-200',
+  alta:        'bg-amber-50 text-amber-700 border-amber-200',
+  urgente:     'bg-red-50 text-red-700 border-red-200',
 }
 
 const variantLabels: Record<BadgeVariant, string> = {

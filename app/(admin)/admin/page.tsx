@@ -59,7 +59,7 @@ export default async function AdminOverviewPage() {
           />
         </div>
 
-        <p className="text-xs text-white/30 text-center">
+        <p className="text-xs text-zinc-400 text-center">
           Para acciones (responder tickets, navegar clientes) usa el menú lateral.
         </p>
       </div>

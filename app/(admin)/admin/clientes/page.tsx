@@ -54,7 +54,7 @@ export default async function AdminClientesPage() {
       <Header title="Clientes" subtitle="Listado completo de clientes registrados" />
 
       <div className="px-8 py-8">
-        <div className="bg-dark-200 border border-dark-400 rounded-xl overflow-hidden">
+        <div className="bg-white border border-zinc-200 rounded-xl overflow-hidden">
           {summaries.length === 0 ? (
             <EmptyState
               icon={<Users size={22} />}

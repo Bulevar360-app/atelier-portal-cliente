@@ -23,7 +23,7 @@ export function ClienteCard({
   return (
     <Link
       href={`/admin/clientes/${id}`}
-      className="flex items-center gap-4 px-6 py-5 hover:bg-dark-300 transition-colors group"
+      className="flex items-center gap-4 px-6 py-5 hover:bg-zinc-100 transition-colors group"
     >
       <div className="w-10 h-10 rounded-full bg-gold-subtle border border-gold/20 flex items-center justify-center shrink-0">
         <span className="text-gold text-sm font-semibold uppercase">
@@ -32,10 +32,10 @@ export function ClienteCard({
       </div>
 
       <div className="flex-1 min-w-0">
-        <p className="text-sm font-medium text-white group-hover:text-gold transition-colors truncate">
+        <p className="text-sm font-medium text-zinc-900 group-hover:text-gold transition-colors truncate">
           {fullName ?? email}
         </p>
-        <div className="flex items-center gap-3 mt-1 text-xs text-white/40">
+        <div className="flex items-center gap-3 mt-1 text-xs text-zinc-500">
           {companyName && (
             <span className="flex items-center gap-1">
               <Building2 size={11} />
@@ -53,16 +53,16 @@ export function ClienteCard({
 
       <div className="flex items-center gap-2 shrink-0">
         {ticketsAbiertos > 0 && (
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium border bg-blue-950/60 text-blue-400 border-blue-800/50">
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium border bg-blue-50 text-blue-700 border-blue-200">
             {ticketsAbiertos} ticket{ticketsAbiertos > 1 ? 's' : ''}
           </span>
         )}
         {facturasPendientes > 0 && (
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium border bg-amber-950/60 text-amber-400 border-amber-800/50">
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium border bg-amber-50 text-amber-700 border-amber-200">
             {facturasPendientes} factura{facturasPendientes > 1 ? 's' : ''}
           </span>
         )}
-        <ChevronRight size={14} className="text-white/20 group-hover:text-gold/40 transition-colors" />
+        <ChevronRight size={14} className="text-zinc-400 group-hover:text-gold/40 transition-colors" />
       </div>
     </Link>
   )

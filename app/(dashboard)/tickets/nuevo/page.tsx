@@ -25,17 +25,17 @@ export default async function NuevoTicketPage() {
       <div className="px-8 py-8 max-w-2xl">
         <Link
           href="/tickets"
-          className="inline-flex items-center gap-2 text-sm text-white/40 hover:text-white transition-colors mb-7"
+          className="inline-flex items-center gap-2 text-sm text-zinc-500 hover:text-zinc-900 transition-colors mb-7"
         >
           <ArrowLeft size={14} />
           Volver a tickets
         </Link>
 
-        <div className="bg-dark-200 border border-dark-400 rounded-2xl p-8">
+        <div className="bg-white border border-zinc-200 rounded-2xl p-8">
           <form action={crearTicket} className="space-y-6">
             {/* Asunto */}
             <div>
-              <label htmlFor="asunto" className="block text-xs font-medium text-white/50 uppercase tracking-wider mb-2">
+              <label htmlFor="asunto" className="block text-xs font-medium text-zinc-500 uppercase tracking-wider mb-2">
                 Asunto <span className="text-gold">*</span>
               </label>
               <input
@@ -52,7 +52,7 @@ export default async function NuevoTicketPage() {
             {/* Categoría + Prioridad */}
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label htmlFor="categoria" className="block text-xs font-medium text-white/50 uppercase tracking-wider mb-2">
+                <label htmlFor="categoria" className="block text-xs font-medium text-zinc-500 uppercase tracking-wider mb-2">
                   Categoría
                 </label>
                 <select
@@ -69,7 +69,7 @@ export default async function NuevoTicketPage() {
                 </select>
               </div>
               <div>
-                <label htmlFor="prioridad" className="block text-xs font-medium text-white/50 uppercase tracking-wider mb-2">
+                <label htmlFor="prioridad" className="block text-xs font-medium text-zinc-500 uppercase tracking-wider mb-2">
                   Prioridad
                 </label>
                 <select
@@ -88,7 +88,7 @@ export default async function NuevoTicketPage() {
 
             {/* Descripción */}
             <div>
-              <label htmlFor="descripcion" className="block text-xs font-medium text-white/50 uppercase tracking-wider mb-2">
+              <label htmlFor="descripcion" className="block text-xs font-medium text-zinc-500 uppercase tracking-wider mb-2">
                 Descripción <span className="text-gold">*</span>
               </label>
               <textarea

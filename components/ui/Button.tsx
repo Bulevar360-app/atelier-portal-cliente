@@ -9,9 +9,9 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const variantStyles = {
-  gold:    'bg-gold-gradient text-dark font-semibold hover:opacity-90',
-  ghost:   'bg-transparent border border-dark-500 text-white/70 hover:border-gold/40 hover:text-white',
-  danger:  'bg-red-950/40 border border-red-800/50 text-red-400 hover:bg-red-950/60',
+  gold:    'bg-gold text-white font-semibold hover:bg-gold-light',
+  ghost:   'bg-transparent border border-zinc-200 text-zinc-700 hover:border-gold/40 hover:text-zinc-900',
+  danger:  'bg-red-50 border border-red-200 text-red-700 hover:bg-red-100',
   outline: 'bg-transparent border border-gold/30 text-gold hover:bg-gold-subtle',
 }
 

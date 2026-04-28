@@ -141,9 +141,9 @@ export default async function DashboardPage() {
         {/* Dos columnas: facturas recientes + tickets recientes */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Facturas recientes */}
-          <div className="bg-dark-200 border border-dark-400 rounded-xl overflow-hidden">
-            <div className="flex items-center justify-between px-6 py-5 border-b border-dark-400">
-              <h2 className="font-semibold text-white text-sm">Facturas recientes</h2>
+          <div className="bg-white border border-zinc-200 rounded-xl overflow-hidden">
+            <div className="flex items-center justify-between px-6 py-5 border-b border-zinc-200">
+              <h2 className="font-semibold text-zinc-900 text-sm">Facturas recientes</h2>
               <Link
                 href="/facturas"
                 className="text-xs text-gold/60 hover:text-gold flex items-center gap-1 transition-colors"
@@ -153,20 +153,20 @@ export default async function DashboardPage() {
             </div>
             <div className="divide-y divide-dark-400">
               {facturas.length === 0 ? (
-                <p className="text-white/30 text-sm px-6 py-8 text-center">No hay facturas</p>
+                <p className="text-zinc-400 text-sm px-6 py-8 text-center">No hay facturas</p>
               ) : (
                 facturas.slice(0, 4).map((factura) => (
                   <Link
                     key={factura.id}
                     href="/facturas"
-                    className="flex items-center justify-between px-6 py-4 hover:bg-dark-300 transition-colors"
+                    className="flex items-center justify-between px-6 py-4 hover:bg-zinc-100 transition-colors"
                   >
                     <div className="min-w-0">
-                      <p className="text-sm font-medium text-white truncate">{factura.concepto}</p>
-                      <p className="text-xs text-white/40 mt-0.5">{factura.numero} · {formatDate(factura.fecha_emision)}</p>
+                      <p className="text-sm font-medium text-zinc-900 truncate">{factura.concepto}</p>
+                      <p className="text-xs text-zinc-500 mt-0.5">{factura.numero} · {formatDate(factura.fecha_emision)}</p>
                     </div>
                     <div className="flex items-center gap-3 shrink-0 ml-4">
-                      <span className="text-sm font-semibold text-white">
+                      <span className="text-sm font-semibold text-zinc-900">
                         {formatCurrency(factura.total)}
                       </span>
                       <Badge variant={factura.estado} />
@@ -178,9 +178,9 @@ export default async function DashboardPage() {
           </div>
 
           {/* Tickets recientes */}
-          <div className="bg-dark-200 border border-dark-400 rounded-xl overflow-hidden">
-            <div className="flex items-center justify-between px-6 py-5 border-b border-dark-400">
-              <h2 className="font-semibold text-white text-sm">Tickets de soporte</h2>
+          <div className="bg-white border border-zinc-200 rounded-xl overflow-hidden">
+            <div className="flex items-center justify-between px-6 py-5 border-b border-zinc-200">
+              <h2 className="font-semibold text-zinc-900 text-sm">Tickets de soporte</h2>
               <Link
                 href="/tickets"
                 className="text-xs text-gold/60 hover:text-gold flex items-center gap-1 transition-colors"
@@ -190,17 +190,17 @@ export default async function DashboardPage() {
             </div>
             <div className="divide-y divide-dark-400">
               {tickets.length === 0 ? (
-                <p className="text-white/30 text-sm px-6 py-8 text-center">No hay tickets</p>
+                <p className="text-zinc-400 text-sm px-6 py-8 text-center">No hay tickets</p>
               ) : (
                 tickets.slice(0, 4).map((ticket) => (
                   <Link
                     key={ticket.id}
                     href={`/tickets/${ticket.id}`}
-                    className="flex items-center justify-between px-6 py-4 hover:bg-dark-300 transition-colors"
+                    className="flex items-center justify-between px-6 py-4 hover:bg-zinc-100 transition-colors"
                   >
                     <div className="min-w-0">
-                      <p className="text-sm font-medium text-white truncate">{ticket.asunto}</p>
-                      <p className="text-xs text-white/40 mt-0.5">{formatDate(ticket.created_at)}</p>
+                      <p className="text-sm font-medium text-zinc-900 truncate">{ticket.asunto}</p>
+                      <p className="text-xs text-zinc-500 mt-0.5">{formatDate(ticket.created_at)}</p>
                     </div>
                     <div className="flex items-center gap-2 shrink-0 ml-4">
                       <Badge variant={ticket.prioridad} />

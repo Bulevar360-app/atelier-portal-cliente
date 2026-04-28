@@ -62,33 +62,33 @@ export default async function AdminTicketDetailPage({ params }: Props) {
       <div className="px-8 py-8 max-w-3xl space-y-6">
         <Link
           href={cliente ? `/admin/clientes/${cliente.id}/tickets` : '/admin/clientes'}
-          className="inline-flex items-center gap-2 text-sm text-white/40 hover:text-white transition-colors"
+          className="inline-flex items-center gap-2 text-sm text-zinc-500 hover:text-zinc-900 transition-colors"
         >
           <ArrowLeft size={14} />
           Volver a tickets del cliente
         </Link>
 
         {/* Info del ticket */}
-        <div className="bg-dark-200 border border-dark-400 rounded-2xl p-6">
+        <div className="bg-white border border-zinc-200 rounded-2xl p-6">
           <div className="flex flex-wrap items-center gap-3 mb-4">
             <Badge variant={ticket.estado} />
             <Badge variant={ticket.prioridad} />
             {ticket.categoria && (
-              <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium border bg-dark-400/60 text-white/50 border-dark-600">
+              <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium border bg-zinc-200/60 text-zinc-500 border-zinc-300">
                 {categoriaLabels[ticket.categoria]}
               </span>
             )}
           </div>
-          <p className="text-sm text-white/60 leading-relaxed">{ticket.descripcion}</p>
-          <p className="text-xs text-white/25 mt-4">
+          <p className="text-sm text-zinc-600 leading-relaxed">{ticket.descripcion}</p>
+          <p className="text-xs text-zinc-900/25 mt-4">
             Abierto el {formatDate(ticket.created_at)} · Última actualización {formatDate(ticket.updated_at)}
           </p>
         </div>
 
         {/* Cambiar estado */}
         {!cerrado && (
-          <form action={cambiarEstado} className="bg-dark-200 border border-dark-400 rounded-xl p-5 flex items-center gap-4 flex-wrap">
-            <label htmlFor="estado" className="text-xs font-medium text-white/50 uppercase tracking-wider">
+          <form action={cambiarEstado} className="bg-white border border-zinc-200 rounded-xl p-5 flex items-center gap-4 flex-wrap">
+            <label htmlFor="estado" className="text-xs font-medium text-zinc-500 uppercase tracking-wider">
               Cambiar estado
             </label>
             <select
@@ -111,31 +111,31 @@ export default async function AdminTicketDetailPage({ params }: Props) {
         {/* Hilo de mensajes */}
         {mensajes && mensajes.length > 0 && (
           <div className="space-y-4">
-            <h2 className="text-xs font-medium text-white/40 uppercase tracking-wider">Conversación</h2>
+            <h2 className="text-xs font-medium text-zinc-500 uppercase tracking-wider">Conversación</h2>
             {mensajes.map((msg) => {
               const isStaff = msg.es_staff
               const author = msg.profiles as { full_name: string | null } | null
               return (
                 <div key={msg.id} className={`flex gap-4 ${isStaff ? 'flex-row' : 'flex-row-reverse'}`}>
                   <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${
-                    isStaff ? 'bg-gold-subtle border border-gold/20' : 'bg-dark-400 border border-dark-600'
+                    isStaff ? 'bg-gold-subtle border border-gold/20' : 'bg-zinc-200 border border-zinc-300'
                   }`}>
                     {isStaff
                       ? <Headphones size={14} className="text-gold" />
-                      : <User size={14} className="text-white/40" />
+                      : <User size={14} className="text-zinc-500" />
                     }
                   </div>
                   <div className={`flex-1 max-w-lg ${isStaff ? '' : 'items-end'}`}>
                     <div className={`rounded-2xl px-5 py-4 ${
-                      isStaff ? 'bg-dark-300 border border-gold/10 rounded-tl-sm' : 'bg-dark-400 border border-dark-600 rounded-tr-sm'
+                      isStaff ? 'bg-zinc-100 border border-gold/10 rounded-tl-sm' : 'bg-zinc-200 border border-zinc-300 rounded-tr-sm'
                     }`}>
                       <div className="flex items-center justify-between mb-2">
-                        <span className={`text-xs font-medium ${isStaff ? 'text-gold' : 'text-white/60'}`}>
+                        <span className={`text-xs font-medium ${isStaff ? 'text-gold' : 'text-zinc-600'}`}>
                           {isStaff ? 'Atelier Digital' : (author?.full_name ?? 'Cliente')}
                         </span>
-                        <span className="text-xs text-white/25">{formatDate(msg.created_at)}</span>
+                        <span className="text-xs text-zinc-900/25">{formatDate(msg.created_at)}</span>
                       </div>
-                      <p className="text-sm text-white/80 leading-relaxed whitespace-pre-line">
+                      <p className="text-sm text-zinc-900/80 leading-relaxed whitespace-pre-line">
                         {msg.contenido}
                       </p>
                     </div>
@@ -148,7 +148,7 @@ export default async function AdminTicketDetailPage({ params }: Props) {
 
         {/* Form respuesta staff */}
         {!cerrado ? (
-          <div className="bg-dark-200 border border-gold/20 rounded-2xl p-6">
+          <div className="bg-white border border-gold/20 rounded-2xl p-6">
             <h3 className="text-sm font-semibold text-gold mb-4 flex items-center gap-2">
               <Headphones size={14} />
               Responder como Atelier Digital (staff)
@@ -168,7 +168,7 @@ export default async function AdminTicketDetailPage({ params }: Props) {
           </div>
         ) : (
           <div className="text-center py-6">
-            <p className="text-sm text-white/30">Este ticket está cerrado.</p>
+            <p className="text-sm text-zinc-400">Este ticket está cerrado.</p>
           </div>
         )}
       </div>

@@ -47,13 +47,13 @@ export default async function AdminClienteTicketsPage({ params }: Props) {
       <div className="px-8 py-8 space-y-6">
         <Link
           href={`/admin/clientes/${id}`}
-          className="inline-flex items-center gap-2 text-sm text-white/40 hover:text-white transition-colors"
+          className="inline-flex items-center gap-2 text-sm text-zinc-500 hover:text-zinc-900 transition-colors"
         >
           <ArrowLeft size={14} />
           Volver al cliente
         </Link>
 
-        <div className="bg-dark-200 border border-dark-400 rounded-xl overflow-hidden">
+        <div className="bg-white border border-zinc-200 rounded-xl overflow-hidden">
           {!tickets || tickets.length === 0 ? (
             <EmptyState
               icon={<MessageSquare size={22} />}
@@ -66,7 +66,7 @@ export default async function AdminClienteTicketsPage({ params }: Props) {
                 <Link
                   key={t.id}
                   href={`/admin/tickets/${t.id}`}
-                  className="flex items-center gap-4 px-6 py-5 hover:bg-dark-300 transition-colors group"
+                  className="flex items-center gap-4 px-6 py-5 hover:bg-zinc-100 transition-colors group"
                 >
                   <div className={`w-2 h-2 rounded-full shrink-0 ${
                     t.estado === 'abierto' ? 'bg-blue-400' :
@@ -76,10 +76,10 @@ export default async function AdminClienteTicketsPage({ params }: Props) {
                   <div className="flex-1 min-w-0">
                     <div className="flex items-start justify-between gap-4">
                       <div className="min-w-0">
-                        <p className="text-sm font-medium text-white group-hover:text-gold transition-colors truncate">
+                        <p className="text-sm font-medium text-zinc-900 group-hover:text-gold transition-colors truncate">
                           {t.asunto}
                         </p>
-                        <div className="flex items-center gap-3 mt-1.5 text-xs text-white/30">
+                        <div className="flex items-center gap-3 mt-1.5 text-xs text-zinc-400">
                           <span>{formatDate(t.created_at)}</span>
                           {t.categoria && <span>· {categoriaLabels[t.categoria]}</span>}
                         </div>
@@ -87,7 +87,7 @@ export default async function AdminClienteTicketsPage({ params }: Props) {
                       <div className="flex items-center gap-2 shrink-0">
                         <Badge variant={t.prioridad} />
                         <Badge variant={t.estado} />
-                        <ChevronRight size={14} className="text-white/20 group-hover:text-gold/40 transition-colors" />
+                        <ChevronRight size={14} className="text-zinc-400 group-hover:text-gold/40 transition-colors" />
                       </div>
                     </div>
                   </div>

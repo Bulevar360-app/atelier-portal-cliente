@@ -43,13 +43,13 @@ export default async function AdminClienteFacturasPage({ params }: Props) {
       <div className="px-8 py-8 space-y-6">
         <Link
           href={`/admin/clientes/${id}`}
-          className="inline-flex items-center gap-2 text-sm text-white/40 hover:text-white transition-colors"
+          className="inline-flex items-center gap-2 text-sm text-zinc-500 hover:text-zinc-900 transition-colors"
         >
           <ArrowLeft size={14} />
           Volver al cliente
         </Link>
 
-        <div className="bg-dark-200 border border-dark-400 rounded-xl overflow-hidden">
+        <div className="bg-white border border-zinc-200 rounded-xl overflow-hidden">
           {!facturas || facturas.length === 0 ? (
             <EmptyState
               icon={<FileText size={22} />}
@@ -60,36 +60,36 @@ export default async function AdminClienteFacturasPage({ params }: Props) {
             <div className="overflow-x-auto">
               <table className="w-full">
                 <thead>
-                  <tr className="border-b border-dark-400">
-                    <th className="text-left px-6 py-4 text-xs font-medium text-white/40 uppercase tracking-wider">Número</th>
-                    <th className="text-left px-6 py-4 text-xs font-medium text-white/40 uppercase tracking-wider">Concepto</th>
-                    <th className="text-left px-6 py-4 text-xs font-medium text-white/40 uppercase tracking-wider">Emisión</th>
-                    <th className="text-left px-6 py-4 text-xs font-medium text-white/40 uppercase tracking-wider">Vencimiento</th>
-                    <th className="text-right px-6 py-4 text-xs font-medium text-white/40 uppercase tracking-wider">Total</th>
-                    <th className="text-center px-6 py-4 text-xs font-medium text-white/40 uppercase tracking-wider">Estado</th>
+                  <tr className="border-b border-zinc-200">
+                    <th className="text-left px-6 py-4 text-xs font-medium text-zinc-500 uppercase tracking-wider">Número</th>
+                    <th className="text-left px-6 py-4 text-xs font-medium text-zinc-500 uppercase tracking-wider">Concepto</th>
+                    <th className="text-left px-6 py-4 text-xs font-medium text-zinc-500 uppercase tracking-wider">Emisión</th>
+                    <th className="text-left px-6 py-4 text-xs font-medium text-zinc-500 uppercase tracking-wider">Vencimiento</th>
+                    <th className="text-right px-6 py-4 text-xs font-medium text-zinc-500 uppercase tracking-wider">Total</th>
+                    <th className="text-center px-6 py-4 text-xs font-medium text-zinc-500 uppercase tracking-wider">Estado</th>
                     <th className="px-6 py-4" />
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-dark-400">
                   {facturas.map((f) => (
-                    <tr key={f.id} className="hover:bg-dark-300 transition-colors">
+                    <tr key={f.id} className="hover:bg-zinc-100 transition-colors">
                       <td className="px-6 py-4">
                         <span className="text-xs font-mono text-gold/70">{f.numero}</span>
                       </td>
                       <td className="px-6 py-4">
-                        <p className="text-sm font-medium text-white">{f.concepto}</p>
+                        <p className="text-sm font-medium text-zinc-900">{f.concepto}</p>
                       </td>
-                      <td className="px-6 py-4 text-sm text-white/60">{formatDateShort(f.fecha_emision)}</td>
+                      <td className="px-6 py-4 text-sm text-zinc-600">{formatDateShort(f.fecha_emision)}</td>
                       <td className="px-6 py-4 text-sm">
                         {f.fecha_vencimiento ? (
-                          <span className={f.estado === 'vencida' ? 'text-red-400' : 'text-white/60'}>
+                          <span className={f.estado === 'vencida' ? 'text-red-400' : 'text-zinc-600'}>
                             {formatDateShort(f.fecha_vencimiento)}
                           </span>
                         ) : (
-                          <span className="text-white/20">—</span>
+                          <span className="text-zinc-400">—</span>
                         )}
                       </td>
-                      <td className="px-6 py-4 text-right text-sm font-semibold text-white">{formatCurrency(f.total)}</td>
+                      <td className="px-6 py-4 text-right text-sm font-semibold text-zinc-900">{formatCurrency(f.total)}</td>
                       <td className="px-6 py-4 text-center"><Badge variant={f.estado} /></td>
                       <td className="px-6 py-4 text-right">
                         {f.pdf_url ? (
@@ -98,7 +98,7 @@ export default async function AdminClienteFacturasPage({ params }: Props) {
                             PDF
                           </a>
                         ) : (
-                          <span className="text-xs text-white/20">—</span>
+                          <span className="text-xs text-zinc-400">—</span>
                         )}
                       </td>
                     </tr>

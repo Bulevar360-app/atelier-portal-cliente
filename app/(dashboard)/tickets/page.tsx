@@ -55,23 +55,23 @@ export default async function TicketsPage() {
         {/* Stats rápidas */}
         {tickets && tickets.length > 0 && (
           <div className="grid grid-cols-3 gap-4">
-            <div className="bg-dark-200 border border-dark-400 rounded-xl p-5">
-              <p className="text-xs text-white/40 uppercase tracking-wider mb-2">Total tickets</p>
-              <p className="text-2xl font-bold text-white">{tickets.length}</p>
+            <div className="bg-white border border-zinc-200 rounded-xl p-5">
+              <p className="text-xs text-zinc-500 uppercase tracking-wider mb-2">Total tickets</p>
+              <p className="text-2xl font-bold text-zinc-900">{tickets.length}</p>
             </div>
-            <div className="bg-dark-200 border border-dark-400 rounded-xl p-5">
-              <p className="text-xs text-white/40 uppercase tracking-wider mb-2">En curso</p>
+            <div className="bg-white border border-zinc-200 rounded-xl p-5">
+              <p className="text-xs text-zinc-500 uppercase tracking-wider mb-2">En curso</p>
               <p className="text-2xl font-bold text-blue-400">{abiertos}</p>
             </div>
-            <div className="bg-dark-200 border border-dark-400 rounded-xl p-5">
-              <p className="text-xs text-white/40 uppercase tracking-wider mb-2">Resueltos</p>
+            <div className="bg-white border border-zinc-200 rounded-xl p-5">
+              <p className="text-xs text-zinc-500 uppercase tracking-wider mb-2">Resueltos</p>
               <p className="text-2xl font-bold text-emerald-400">{resueltos}</p>
             </div>
           </div>
         )}
 
         {/* Lista de tickets */}
-        <div className="bg-dark-200 border border-dark-400 rounded-xl overflow-hidden">
+        <div className="bg-white border border-zinc-200 rounded-xl overflow-hidden">
           {!tickets || tickets.length === 0 ? (
             <EmptyState
               icon={<MessageSquare size={22} />}
@@ -90,7 +90,7 @@ export default async function TicketsPage() {
                 <Link
                   key={ticket.id}
                   href={`/tickets/${ticket.id}`}
-                  className="flex items-center gap-4 px-6 py-5 hover:bg-dark-300 transition-colors group"
+                  className="flex items-center gap-4 px-6 py-5 hover:bg-zinc-100 transition-colors group"
                 >
                   {/* Icono estado */}
                   <div className={`w-2 h-2 rounded-full shrink-0 ${
@@ -102,13 +102,13 @@ export default async function TicketsPage() {
                   <div className="flex-1 min-w-0">
                     <div className="flex items-start justify-between gap-4">
                       <div className="min-w-0">
-                        <p className="text-sm font-medium text-white group-hover:text-gold transition-colors truncate">
+                        <p className="text-sm font-medium text-zinc-900 group-hover:text-gold transition-colors truncate">
                           {ticket.asunto}
                         </p>
                         <div className="flex items-center gap-3 mt-1.5">
-                          <span className="text-xs text-white/30">{formatDate(ticket.created_at)}</span>
+                          <span className="text-xs text-zinc-400">{formatDate(ticket.created_at)}</span>
                           {ticket.categoria && (
-                            <span className="text-xs text-white/30">
+                            <span className="text-xs text-zinc-400">
                               · {categoriaLabels[ticket.categoria]}
                             </span>
                           )}
@@ -117,7 +117,7 @@ export default async function TicketsPage() {
                       <div className="flex items-center gap-2 shrink-0">
                         <Badge variant={ticket.prioridad} />
                         <Badge variant={ticket.estado} />
-                        <ChevronRight size={14} className="text-white/20 group-hover:text-gold/40 transition-colors" />
+                        <ChevronRight size={14} className="text-zinc-400 group-hover:text-gold/40 transition-colors" />
                       </div>
                     </div>
                   </div>
