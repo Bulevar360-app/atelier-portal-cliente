@@ -223,6 +223,20 @@ export function createMockClient() {
       onAuthStateChange(_cb: (event: string, session: unknown) => void) {
         return { data: { subscription: { unsubscribe() {} } } }
       },
+      admin: {
+        async inviteUserByEmail(_email: string, _opts?: unknown) {
+          return { data: { user: { id: 'mock-invited-user' } }, error: null }
+        },
+        async getUserById(_id: string) {
+          return { data: { user: MOCK_USER }, error: null }
+        },
+        async deleteUser(_id: string) {
+          return { data: {}, error: null }
+        },
+        async listUsers(_opts?: unknown) {
+          return { data: { users: [] }, error: null }
+        },
+      },
     },
     from(table: string) {
       return new QueryBuilder(table, store[table] ? [...store[table]] : [])
