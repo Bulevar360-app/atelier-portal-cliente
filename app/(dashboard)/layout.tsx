@@ -20,9 +20,14 @@ export default async function DashboardLayout({
   // Obtener perfil del cliente
   const { data: profile } = await supabase
     .from('profiles')
-    .select('full_name, company_name')
+    .select('full_name, company_name, role')
     .eq('id', user.id)
     .single()
+
+  // Admins are redirected to their own namespace — they should not see the cliente portal
+  if (profile?.role === 'admin') {
+    redirect('/admin')
+  }
 
   return (
     <div className="flex min-h-screen bg-dark">
