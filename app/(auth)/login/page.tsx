@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import { Eye, EyeOff, Loader2 } from 'lucide-react'
@@ -62,28 +63,28 @@ export default function LoginPage() {
     <div className="w-full max-w-md px-6 animate-slide-up">
       {/* Logo / Marca */}
       <div className="text-center mb-10">
-        <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-dark-200 border border-gold/30 shadow-gold mb-5">
+        <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-white border border-gold/30 shadow-gold mb-5">
           <span className="font-serif text-gold text-xl font-bold">A</span>
         </div>
-        <h1 className="font-serif text-3xl font-bold text-white mb-2">
+        <h1 className="font-serif text-3xl font-bold text-zinc-900 mb-2">
           Atelier Digital
         </h1>
-        <p className="text-white/40 text-sm">
+        <p className="text-zinc-500 text-sm">
           Portal privado de clientes
         </p>
       </div>
 
       {/* Card del formulario */}
-      <div className="bg-dark-200 border border-dark-400 rounded-2xl p-8 shadow-card">
-        <h2 className="text-lg font-semibold text-white mb-1">Acceder</h2>
-        <p className="text-white/40 text-sm mb-7">
+      <div className="bg-white border border-zinc-200 rounded-2xl p-8 shadow-card">
+        <h2 className="text-lg font-semibold text-zinc-900 mb-1">Acceder</h2>
+        <p className="text-zinc-500 text-sm mb-7">
           Introduce tus credenciales para continuar
         </p>
 
         <form onSubmit={handleSubmit} className="space-y-5">
           {/* Email */}
           <div>
-            <label htmlFor="email" className="block text-xs font-medium text-white/50 uppercase tracking-wider mb-2">
+            <label htmlFor="email" className="block text-xs font-medium text-zinc-500 uppercase tracking-wider mb-2">
               Email
             </label>
             <input
@@ -101,9 +102,17 @@ export default function LoginPage() {
 
           {/* Contraseña */}
           <div>
-            <label htmlFor="password" className="block text-xs font-medium text-white/50 uppercase tracking-wider mb-2">
-              Contraseña
-            </label>
+            <div className="flex items-center justify-between mb-2">
+              <label htmlFor="password" className="block text-xs font-medium text-zinc-500 uppercase tracking-wider">
+                Contraseña
+              </label>
+              <Link
+                href="/forgot-password"
+                className="text-xs font-medium text-gold hover:text-gold-dark transition-colors"
+              >
+                ¿Olvidaste tu contraseña?
+              </Link>
+            </div>
             <div className="relative">
               <input
                 id="password"
@@ -119,7 +128,7 @@ export default function LoginPage() {
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-white/30 hover:text-white/60 transition-colors"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-600 transition-colors"
                 tabIndex={-1}
               >
                 {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
@@ -129,8 +138,8 @@ export default function LoginPage() {
 
           {/* Error */}
           {error && (
-            <div className="flex items-start gap-3 bg-red-950/40 border border-red-800/50 rounded-lg px-4 py-3">
-              <span className="text-red-400 text-sm">{error}</span>
+            <div className="flex items-start gap-3 bg-red-50 border border-red-200 rounded-lg px-4 py-3">
+              <span className="text-red-700 text-sm">{error}</span>
             </div>
           )}
 
@@ -152,7 +161,7 @@ export default function LoginPage() {
         </form>
 
         {/* Ayuda */}
-        <p className="text-center text-white/30 text-xs mt-6">
+        <p className="text-center text-zinc-400 text-xs mt-6">
           ¿Problemas para acceder?{' '}
           <a
             href="mailto:hola@atelierdigital.es"
@@ -164,7 +173,7 @@ export default function LoginPage() {
       </div>
 
       {/* Footer */}
-      <p className="text-center text-white/20 text-xs mt-8">
+      <p className="text-center text-zinc-400 text-xs mt-8">
         © {new Date().getFullYear()} Atelier Digital · Todos los derechos reservados
       </p>
     </div>

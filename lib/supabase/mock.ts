@@ -211,6 +211,18 @@ export function createMockClient() {
       async signOut() {
         return { error: null }
       },
+      async resetPasswordForEmail(_email: string, _opts?: { redirectTo?: string }) {
+        return { data: {}, error: null }
+      },
+      async updateUser(_attrs: { password?: string }) {
+        return { data: { user: MOCK_USER }, error: null }
+      },
+      async getSession() {
+        return { data: { session: null }, error: null }
+      },
+      onAuthStateChange(_cb: (event: string, session: unknown) => void) {
+        return { data: { subscription: { unsubscribe() {} } } }
+      },
     },
     from(table: string) {
       return new QueryBuilder(table, store[table] ? [...store[table]] : [])
