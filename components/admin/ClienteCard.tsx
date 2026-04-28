@@ -1,5 +1,6 @@
 import Link from 'next/link'
-import { Building2, ChevronRight, Crown } from 'lucide-react'
+import { Building2, ChevronRight, Crown, Clock } from 'lucide-react'
+import { InvitacionPendienteActions } from './InvitacionPendienteActions'
 
 interface ClienteCardProps {
   id: string
@@ -9,6 +10,7 @@ interface ClienteCardProps {
   planNombre?: string | null
   ticketsAbiertos: number
   facturasPendientes: number
+  pending?: boolean
 }
 
 export function ClienteCard({
@@ -19,7 +21,40 @@ export function ClienteCard({
   planNombre,
   ticketsAbiertos,
   facturasPendientes,
+  pending = false,
 }: ClienteCardProps) {
+  if (pending) {
+    return (
+      <div className="flex items-center gap-4 px-6 py-5 bg-amber-50/40">
+        <div className="w-10 h-10 rounded-full bg-amber-100 border border-amber-200 flex items-center justify-center shrink-0">
+          <Clock size={16} className="text-amber-700" />
+        </div>
+
+        <div className="flex-1 min-w-0">
+          <div className="flex items-center gap-2">
+            <p className="text-sm font-medium text-zinc-900 truncate">
+              {fullName ?? email}
+            </p>
+            <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-medium border bg-amber-50 text-amber-700 border-amber-200 uppercase tracking-wider">
+              Invitación pendiente
+            </span>
+          </div>
+          <div className="flex items-center gap-3 mt-1 text-xs text-zinc-500">
+            <span>{email}</span>
+            {companyName && (
+              <span className="flex items-center gap-1">
+                <Building2 size={11} />
+                {companyName}
+              </span>
+            )}
+          </div>
+        </div>
+
+        <InvitacionPendienteActions userId={id} email={email} />
+      </div>
+    )
+  }
+
   return (
     <Link
       href={`/admin/clientes/${id}`}
