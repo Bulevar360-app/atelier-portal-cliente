@@ -78,6 +78,12 @@ export async function invitarCliente(
   )
 
   if (inviteError) {
+    console.error('[invitarCliente] inviteUserByEmail error:', {
+      message: inviteError.message,
+      status: inviteError.status,
+      name: inviteError.name,
+      redirectTo: `${origin}/accept-invite`,
+    })
     if (inviteError.message.toLowerCase().includes('already')) {
       return {
         error: 'Este email ya está dado de alta. Búscalo en la lista de clientes.',
@@ -103,6 +109,13 @@ export async function invitarCliente(
     .eq('id', userId)
 
   if (profileError) {
+    console.error('[invitarCliente] profile update error:', {
+      message: profileError.message,
+      code: profileError.code,
+      details: profileError.details,
+      hint: profileError.hint,
+      userId,
+    })
     return {
       error: 'Cliente creado pero no se pudo guardar el perfil completo. Edítalo en Supabase.',
     }
@@ -151,28 +164,45 @@ export async function invitarCliente(
 export async function reenviarInvitacion(
   userId: string
 ): Promise<{ success: true } | { error: string }> {
-  await requireAdmin()
+  try {
+    await requireAdmin()
 
-  if (isMockMode()) return { success: true }
+    if (isMockMode()) return { success: true }
 
-  const admin = createAdminClient()
-  const origin = await getOrigin()
+    const admin = createAdminClient()
+    const origin = await getOrigin()
 
-  // Recuperar email del user
-  const { data: { user }, error: getErr } = await admin.auth.admin.getUserById(userId)
-  if (getErr || !user) return { error: 'Usuario no encontrado' }
-  if (user.last_sign_in_at) {
-    return { error: 'Este cliente ya activó su cuenta — no hace falta reenviar invitación.' }
+    // Recuperar email del user
+    const { data: { user }, error: getErr } = await admin.auth.admin.getUserById(userId)
+    if (getErr || !user) {
+      console.error('[reenviarInvitacion] getUserById error:', { userId, getErr })
+      return { error: 'Usuario no encontrado' }
+    }
+    if (user.last_sign_in_at) {
+      return { error: 'Este cliente ya activó su cuenta — no hace falta reenviar invitación.' }
+    }
+
+    const { error } = await admin.auth.admin.inviteUserByEmail(user.email!, {
+      redirectTo: `${origin}/accept-invite`,
+    })
+
+    if (error) {
+      console.error('[reenviarInvitacion] inviteUserByEmail error:', {
+        userId,
+        email: user.email,
+        message: error.message,
+        status: error.status,
+        name: error.name,
+      })
+      return { error: 'No se pudo reenviar la invitación.' }
+    }
+
+    revalidatePath('/admin/clientes')
+    return { success: true }
+  } catch (e) {
+    console.error('[reenviarInvitacion] uncaught exception:', e)
+    return { error: 'Error inesperado reenviando la invitación. Mira la consola del servidor.' }
   }
-
-  const { error } = await admin.auth.admin.inviteUserByEmail(user.email!, {
-    redirectTo: `${origin}/accept-invite`,
-  })
-
-  if (error) return { error: 'No se pudo reenviar la invitación.' }
-
-  revalidatePath('/admin/clientes')
-  return { success: true }
 }
 
 export async function cancelarInvitacion(
